@@ -5,3 +5,20 @@ vim.opt.number = true
 -- Combined with 'number = true', this shows the exact line number on your current line
 vim.opt.relativenumber = true
 
+vim.g.mapleader = ' '
+
+-- Install Telescope and its Lua dependency with Neovim's built-in package manager.
+vim.pack.add({
+  'https://github.com/nvim-lua/plenary.nvim',
+  { src = 'https://github.com/nvim-telescope/telescope.nvim', version = 'v0.2.1' },
+})
+
+require('telescope').setup({})
+
+local telescope = require('telescope.builtin')
+vim.keymap.set('n', '<leader>ff', telescope.find_files, { desc = 'Find files by name' })
+vim.keymap.set('n', '<leader>fg', telescope.live_grep, { desc = 'Search text in files' })
+vim.keymap.set('n', '<leader>fb', telescope.buffers, { desc = 'Switch buffers' })
+vim.keymap.set('n', '<leader>fh', telescope.help_tags, { desc = 'Search Neovim help' })
+vim.keymap.set('n', '<leader>fr', telescope.resume, { desc = 'Resume the last Telescope search' })
+
