@@ -7,10 +7,12 @@ vim.opt.relativenumber = true
 
 vim.g.mapleader = ' '
 
--- Install Telescope and its Lua dependency with Neovim's built-in package manager.
+-- Install Telescope, Neo-tree, and their dependencies.
 vim.pack.add({
   'https://github.com/nvim-lua/plenary.nvim',
   { src = 'https://github.com/nvim-telescope/telescope.nvim', version = 'v0.2.1' },
+  'https://github.com/MunifTanjim/nui.nvim',
+  { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = 'v3.x' },
 })
 
 require('telescope').setup({})
@@ -22,3 +24,13 @@ vim.keymap.set('n', '<leader>fb', telescope.buffers, { desc = 'Switch buffers' }
 vim.keymap.set('n', '<leader>fh', telescope.help_tags, { desc = 'Search Neovim help' })
 vim.keymap.set('n', '<leader>fr', telescope.resume, { desc = 'Resume the last Telescope search' })
 
+require('neo-tree').setup({
+  default_component_configs = {
+    icon = { folder_closed = '▸', folder_open = '▾', folder_empty = '▸', default = '·' },
+  },
+  filesystem = {
+    follow_current_file = { enabled = true },
+  },
+})
+
+vim.keymap.set('n', '<leader>e', '<cmd>Neotree filesystem toggle left<cr>', { desc = 'Toggle file tree' })
